@@ -76,6 +76,10 @@ header .spacer { flex: 1; }
 .pad-hint { color: var(--muted); text-align: center; font-size: 13px; pointer-events: none; opacity: .7; }
 #pad.used .pad-hint { opacity: 0; transition: opacity .6s; }
 
+#volume { flex: none; display: flex; gap: 8px; padding: 8px 8px 0; }
+#volume button { flex: 1; padding: 10px 6px; font-size: 16px; touch-action: none; }
+#volume button:first-child { flex: 0.7; }
+
 #buttons { flex: none; display: flex; gap: 8px; padding: 8px; height: 76px; }
 #buttons button { flex: 1; border-radius: 14px; touch-action: none; color: var(--muted); font-size: 13px; }
 #buttons button.on { background: var(--accent); }

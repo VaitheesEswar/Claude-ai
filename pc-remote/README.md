@@ -38,9 +38,14 @@ The phone remembers the PIN. Tip: in the browser menu, choose **Add to Home scre
 | Move two fingers | Scroll up, down, left or right |
 | **Left** / **Right** buttons | Hold one with your thumb and move with another finger to drag |
 
+### Volume
+
+The **🔇 / 🔉 − / 🔊 +** buttons under the touchpad control the PC's volume. Each tap changes it by 2%. Hold − or + to keep changing it.
+
 ### Keyboard (⌨ button)
 
 - Type in the box using your phone keyboard. Text appears on the PC as you type, including Tamil and emoji.
+- **Voice typing:** tap the box, then tap the **🎤 on your phone keyboard** (in Gboard it's at the top right) and speak. The words are typed on the PC.
 - The **⌫** and **⏎** buttons work as Backspace and Enter.
 - **Ctrl / Alt / Shift / Win:** tap one, then type a letter. For example, tap Ctrl and then type `c` to copy.
 - Extra keys: Esc, Tab, the arrow keys, Del, Home, End, PgUp, PgDn, PrtSc and F1–F12.
@@ -61,6 +66,7 @@ Pointer speed, scroll speed and reverse scroll direction.
 
 | Problem | Fix |
 |---|---|
+| Chrome shows `ERR_LOCAL_NETWORK_PERMISSION_MISSING` | Tap **Continue** → **Allow** in the "Connect to nearby devices?" prompt. If you denied it earlier: Android **Settings → Apps → Chrome → Permissions → Nearby devices → Allow**, then reload. |
 | Phone can't open the page | Make sure both devices are on the same Wi-Fi. Allow Python in Windows Defender Firewall → *Allow an app* → tick **Private**. Some routers have "AP/client isolation" turned on; turn it off, or use a different network. |
 | The address shows the wrong IP | Run `ipconfig` and use the Wi-Fi adapter's IPv4 address with `:8765`. |
 | Nothing happens in some admin windows | Windows blocks input into apps running as Administrator. Run `start.bat` as Administrator too. |

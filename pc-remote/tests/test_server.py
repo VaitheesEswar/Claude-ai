@@ -66,6 +66,11 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(self.ctl.events, [
             ("key", "c", ("ctrl",)), ("key", "f5", ()), ("text", "வணக்கம் hi")])
 
+    def test_volume_keys(self):
+        for k in ("vol_up", "vol_down", "mute"):
+            self.s.handle({"t": "key", "k": k})
+        self.assertEqual([e[1] for e in self.ctl.events], ["vol_up", "vol_down", "mute"])
+
     def test_held_button_released_on_close(self):
         self.s.handle({"t": "btn", "b": "left", "a": "down"})
         self.s.close()

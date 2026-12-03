@@ -38,6 +38,7 @@ SPECIAL_KEYS = {
     "home": "home", "end": "end", "page_up": "page_up", "page_down": "page_down",
     "caps_lock": "caps_lock", "print_screen": "print_screen", "menu": "menu",
     "ctrl": "ctrl", "alt": "alt", "shift": "shift", "win": "cmd",
+    "vol_up": "media_volume_up", "vol_down": "media_volume_down", "mute": "media_volume_mute",
     **{f"f{i}": f"f{i}" for i in range(1, 13)},
 }
 MODIFIERS = ("ctrl", "alt", "shift", "win")

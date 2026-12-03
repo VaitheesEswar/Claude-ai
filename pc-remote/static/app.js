@@ -247,6 +247,27 @@ for (const b of $$('#buttons button')) {
   b.addEventListener('pointercancel', release);
 }
 
+// ----------------------------------------------------------------- volume
+// Each press is one Windows volume step (2%). Holding − / + keeps going.
+for (const b of $$('[data-vol]')) {
+  const k = b.dataset.vol;
+  let timer = null;
+  const stop = () => { clearTimeout(timer); timer = null; b.classList.remove('on'); };
+  b.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    stop();
+    b.classList.add('on');
+    send({ t: 'key', k, mods: [] });
+    buzz();
+    if (k === 'mute') return;
+    const repeat = () => { send({ t: 'key', k, mods: [] }); timer = setTimeout(repeat, 90); };
+    timer = setTimeout(repeat, 400);
+  });
+  b.addEventListener('pointerup', stop);
+  b.addEventListener('pointercancel', stop);
+  b.addEventListener('pointerleave', stop);
+}
+
 // --------------------------------------------------------------- keyboard
 const kb = $('#keyboard');
 const ta = $('#type');
