@@ -1,0 +1,97 @@
+:root {
+  --bg: #111418;
+  --panel: #1b2027;
+  --pad: #20262e;
+  --line: #2d3540;
+  --text: #e8edf2;
+  --muted: #8a96a3;
+  --accent: #4c9dff;
+  --ok: #3ccf7a;
+  --bad: #ff5a5a;
+  --h: 100dvh;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; height: 100%; background: var(--bg); color: var(--text);
+  font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overscroll-behavior: none; overflow: hidden;
+}
+button {
+  font: inherit; color: var(--text); background: var(--panel);
+  border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+  user-select: none; -webkit-user-select: none; touch-action: manipulation;
+}
+button:active, button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.hidden { display: none !important; }
+
+.screen {
+  position: fixed; left: 0; right: 0; top: 0; height: var(--h);
+  display: flex; flex-direction: column;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* Login */
+#login { align-items: center; justify-content: center; padding: 24px; }
+.login-box { width: 100%; max-width: 320px; text-align: center; }
+.login-box h1 { margin: 0 0 4px; font-size: 26px; }
+.login-box p { color: var(--muted); margin: 0 0 20px; }
+#pin {
+  width: 100%; font-size: 32px; letter-spacing: 10px; text-align: center;
+  padding: 12px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--panel); color: var(--text); margin-bottom: 14px;
+}
+#pin-go { width: 100%; padding: 14px; }
+.err { color: var(--bad) !important; min-height: 1.4em; margin-top: 14px !important; }
+
+/* Header */
+header {
+  display: flex; align-items: center; gap: 10px; padding: 8px 12px;
+  border-bottom: 1px solid var(--line); flex: none;
+}
+header .spacer { flex: 1; }
+#host { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--bad); flex: none; }
+.dot.ok { background: var(--ok); }
+.icon { font-size: 20px; line-height: 1; padding: 8px 12px; }
+
+/* Keyboard panel */
+#keyboard { flex: none; padding: 8px 8px 0; display: flex; flex-direction: column; gap: 6px; }
+#type {
+  width: 100%; resize: none; font: inherit; font-size: 16px; padding: 10px 12px;
+  border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text);
+}
+.row { display: flex; gap: 6px; }
+.row button { flex: 1; padding: 9px 6px; min-width: 0; }
+.row.scroll { overflow-x: auto; scrollbar-width: none; }
+.row.scroll::-webkit-scrollbar { display: none; }
+.row.scroll button { flex: none; min-width: 52px; }
+
+/* Touchpad */
+#pad {
+  flex: 1; margin: 8px 8px 0; border-radius: 16px; background: var(--pad);
+  border: 1px solid var(--line); touch-action: none; position: relative;
+  display: flex; align-items: center; justify-content: center; min-height: 120px;
+}
+.pad-hint { color: var(--muted); text-align: center; font-size: 13px; pointer-events: none; opacity: .7; }
+#pad.used .pad-hint { opacity: 0; transition: opacity .6s; }
+
+#buttons { flex: none; display: flex; gap: 8px; padding: 8px; height: 76px; }
+#buttons button { flex: 1; border-radius: 14px; touch-action: none; color: var(--muted); font-size: 13px; }
+#buttons button.on { background: var(--accent); }
+
+/* Settings sheet */
+.sheet {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: var(--panel);
+  border-top: 1px solid var(--line); border-radius: 18px 18px 0 0;
+  padding: 18px 18px calc(18px + env(safe-area-inset-bottom));
+  box-shadow: 0 -10px 40px rgba(0,0,0,.5);
+}
+.sheet h2 { margin: 0 0 12px; font-size: 18px; }
+.sheet label { display: block; margin: 14px 0; color: var(--muted); }
+.sheet label output { float: right; color: var(--text); }
+.sheet input[type=range] { width: 100%; margin-top: 8px; accent-color: var(--accent); }
+.sheet label.check { display: flex; gap: 10px; align-items: center; color: var(--text); }
+.sheet label.check input { width: 20px; height: 20px; accent-color: var(--accent); }
+.sheet-actions { display: flex; gap: 10px; margin-top: 18px; }
+.sheet-actions button { flex: 1; padding: 12px; }
